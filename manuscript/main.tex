@@ -1,0 +1,115 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,graphicx,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.6in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\mathrel{\Rightarrow}}
+\title[Random tree balance with heterogeneous abundances]{Random Tree Balance with Heterogeneous Leaf Abundances:\\ Limit Laws and Sharp Inverse-Moment Thresholds}
+\author{KJye Wang}
+\date{Preprint --- Version 0.1}
+\keywords{Brownian excursion, Catalan tree, exchangeable leaf depths, inverse moment, Sackin index, Yule tree}
+\begin{document}
+\begin{abstract}
+Consider the entropy-based balance index of a rooted full binary tree
+when a deterministic abundance vector is assigned uniformly to its leaves.
+For uniform labelled trees we identify every subsequential law of the
+rescaled abundance-weighted mean depth. The limit is the sum of a Brownian
+excursion area and sampled heights of the same excursion, with coefficients
+given by the diffuse and atomic parts of the limiting abundances.
+If exactly $k$ leaves carry all limiting mass, inverse moments converge
+precisely below order $2k$ and diverge at and above it. Any diffuse
+mass, or infinitely many positive limiting shares, gives convergence of
+all fixed inverse moments. A finite marked-subtree enumeration controls
+small depths. We give complementary Yule limits, discrete probability
+recurrences, and a certified comparison of the equally weighted Jensen
+gap, attaining its largest and second-largest values at 54 and 53 leaves.
+\end{abstract}
+\maketitle
+\section{The sampling question}
+The entropy-based balance index $J^1$ of Lemant et al.\ \cite{lemant}
+accounts for the sizes of descendants as well as the degrees at which
+a tree splits. Even for binary trees its fluctuations depend on how sizes
+are assigned. A path-length representation separates the entropy of the
+leaf weights from their positions and permits a precise question. When one
+samples a tree and places a fixed abundance table on it at random, which
+features of the table survive in the limiting law, and when do expected
+powers of the reciprocal depth converge?
+
+Take a rooted full binary tree with $n\ge2$ leaves and internal weight
+zero. The root has depth zero. Let $p_i>0$, $\sum_i p_i=1$, be the
+relative leaf weights and $d_i$ their depths. Write
+\[
+ H_n=-\sum_i p_i\log_2p_i,\qquad L_n=\sum_i p_i d_i,\qquad
+ S_n=\sum_i d_i,\qquad \bar d_n=S_n/n .
+\]
+At a vertex of mass $M$ with child masses $a,b$, the numerator contributes
+$M\log_2M-a\log_2a-b\log_2b$, and the denominator contributes $M$.
+Summing cancels the internal entropy terms and counts each leaf weight
+once per ancestor. Thus the binary leafy-tree identity \cite{lemant} is
+\begin{equation}\label{identity}
+ J_n=J^1(T_n)=H_n/L_n .
+\end{equation}
+All unqualified logarithms below are natural. For each $n$ the abundance
+table is deterministic. Its labels are placed by a uniform permutation of
+the leaf positions conditionally on the unlabelled shape.
+
+We study two tree laws. Under the proportional-to-distinguishable-arrangements
+(PDA) model every unordered rooted binary tree on $n$ distinct leaf labels
+has the same probability. For statistics invariant under child order one
+may use a uniform plane full binary tree with uniformly permuted labels:
+each labelled unordered tree has $2^{n-1}$ plane orientations and each
+plane shape has $n!$ labellings. The plane tree has the law of a
+Galton--Watson tree with offspring $0$ or $2$ with probability $1/2$ each,
+conditioned on $2n-1$ vertices. Under the Yule--Harding model one
+repeatedly selects a uniform leaf to split until $n$ leaves are present.
+Conditionally on a uniformly oriented root split of sizes $i,n-i$, the
+subtrees are independent Yule trees and $i$ is uniform on $1,\ldots,n-1$
+\cite{blum}. In both models the labels used for abundances are exchangeable.
+
+For equal weights the binary identity reduces the problem to the Sackin
+path length. Its Brownian-area and QuickSort limits are known
+\cite{blum}; the associated balance-index expectations and approximations
+were studied by Manojlovi\'c \cite{thesis} and Manojlovi\'c et al.\
+\cite{manoj}. Schubr \cite{schubr} has given a public proof of the sharp
+PDA Jensen-gap maximum, the reciprocal-area coefficient and convergence of
+all equal-weight PDA inverse moments. We credit those results in
+Section~\ref{sec:equal}. Our main question concerns prescribed unequal
+abundances. The two components of the PDA limit in
+Theorem~\ref{thm:weak} arise on one common random excursion. Its
+near-zero behavior changes with the number of positive limiting shares,
+leading to the boundary in Theorem~\ref{thm:inverse}.
+\input{sections/weighted}
+\input{sections/equal}
+\input{sections/yule}
+\input{sections/finite}
+\section{Reproducibility and scope}
+The public companion repository supplies the proofs checked in Lean,
+the integer and interval-arithmetic programs, and the exact probabilities
+underlying Figure~\ref{fig:finite}. Its theorem map distinguishes
+finite combinatorics checked on the actual Catalan sample space from
+implications whose hypotheses include a weak limit or a width bound.
+The external contour invariance principle, the Brownian excursion
+identities, and the classical QuickSort theorems enter as published
+probability results. The identification of the full joint excursion
+functional for arbitrary abundances is a written proof.
+The Yule result leaves open the general second-order law when the
+dispersion condition of Theorem~\ref{thm:yule} fails.
+
+\subsection*{Use of AI}
+AI assistants were used in the source project's proof exploration,
+symbolic estimates, formalization, computational checks and drafting.
+This English version was prepared and checked with AI assistance.
+The software checks described here can be repeated independently.
+External peer review and independent human mathematical review are
+pending.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

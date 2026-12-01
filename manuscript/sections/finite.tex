@@ -1,0 +1,54 @@
+\section{Exact finite distributions}\label{sec:finite}
+The following scaled recurrences specialize classical path-length
+generating functions \cite{sedgewick}. They allow a direct comparison
+of full distributions at a given leaf count. Put $c_n=n\log_2 n$.
+For each model let $P_1(z)=1$ and
+\[
+ P_n(z)=z^n\sum_{i=1}^{n-1} b_{n,i}P_i(z)P_{n-i}(z),
+ \qquad \PP(J_n=c_n/s)=[z^s]P_n/P_n(1).
+\]
+For PDA the multiplier $b_{n,i}=1$ and $P_n(1)=C_{n-1}$, as in
+Theorem~\ref{thm:rank}. For Yule, count permutations of the $n-1$ keys
+in the binary search representation. Given the root rank $i$, the
+orders on either side can be interleaved in
+$b_{n,i}=\binom{n-2}{i-1}$ ways and $P_n(1)=(n-1)!$. These counts give
+every atom in either model. For a threshold $x>0$ sum the coefficients
+with $s\ge\lceil c_n/x\rceil$ and divide by the total. This includes
+the mass at equality.
+With $v=\lfloor\log_2n\rfloor$ the possible $s$ fill the integer
+interval
+\[
+ n(v+2)-2^{v+1}\ \le s\le\ (n-1)(n+2)/2 .
+\]
+The lower endpoint is attained by completing levels $v$ and $v+1$:
+if two leaf depths differ by at least two, moving a deepest leaf pair to
+split a shallow leaf reduces the path length at fixed $n$. The upper
+endpoint is attained by the caterpillar, by induction on the root split
+(the deficit in the upper bound for split sizes $i,j$ is $(i-1)(j-1)$).
+The absence of gaps is Seroussi's support theorem for internal path
+length \cite[Lemma~1(v)]{seroussi}, translated by $2(n-1)$.
+Both models assign positive probability to every shape.
+
+At the upper path-length endpoint the count is $2^{n-2}$ in each
+model: at every nonterminal split of a caterpillar one chooses a side,
+or equivalently an extremal remaining key. At the lower endpoint the
+plane count is $\binom{2^v}{n-2^v}$, by choosing the leaves to expand
+at depth $v$. For $n=2^v$ the Yule probability of $J_n=1$ is
+$\prod_{j=1}^v(2^j-1)^{-2^{v-j}}$ by applying the equal root split
+at every internal vertex.
+
+When $n=100$ the common support contains 4,378 atoms. The left median
+$c_n/s$ occurs at $s=1626$ for PDA and $s=828$ for Yule.
+Figure~\ref{fig:finite} displays the distribution functions from exact
+counts. Every count and both total masses can be recomputed by the
+polynomial recurrences. The small-tree enumerator independently checks
+their probabilities using PDA edge insertion and Yule backward pair
+merging. The outer support endpoint and the first two depth moments
+supply further independent checks.
+\begin{figure}[htb]
+\centering\includegraphics[width=.84\linewidth]{figures/exact-cdf.pdf}
+\caption{Exact cumulative distributions of the balance index for 100
+equally weighted leaves. Each curve is drawn at the corresponding
+$c_n/s$ values using cumulative sums of integer counts.}
+\label{fig:finite}
+\end{figure}

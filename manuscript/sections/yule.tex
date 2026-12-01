@@ -1,0 +1,85 @@
+\section{Yule trees and the transfer of QuickSort fluctuations}
+Let $a_n=2(h_n-1)$, $h_n=\sum_{i=1}^n1/i$, and
+$P_n=\sum_i p_{n,i}^2-1/n$. Under the Yule model $\E\bar d_n=a_n$.
+We use the centered QuickSort limit $Q$ under the normalization by the
+number of keys; it has variance $\sigma^2=7-2\pi^2/3$ \cite{blum,fill}.
+
+\begin{theorem}\label{thm:yule}
+For all deterministic positive abundance tables with conditional uniform
+placement, $L_n/a_n\to1$ in probability. Further,
+$L_n-\bar d_n\to0$ in mean square if and only if $P_n\log n\to0$.
+Under this latter condition
+\[
+ \frac{a_n^2}{H_n}\left(J_n-\frac{H_n}{a_n}\right)\dist -Q .
+\]
+If $P_n\log n\to b\in(0,\infty)$ the extra variance of $L_n$
+from random abundance placement tends to $2b$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:permutation} and conditional centering,
+$\E(L_n-\bar d_n)^2=\frac n{n-1}P_n\E V_n$; this also equals
+$\Var L_n-\Var\bar d_n$. The depth-variance formula of \cite{coronado}
+is $\E V_n=2(n+1)h_n/n+1/n-5=2\log n+O(1)$.
+Together with $\Var\bar d_n=O(1)$ \cite{blum}, this gives the stated
+equivalence and extra variance. Since $P_n\le1$, $\Var L_n=O(\log n)$,
+and $a_n\sim2\log n$ gives the first-order statement by Chebyshev.
+When $P_n\log n\to0$ the convergence $\bar d_n-a_n\dist Q$
+\cite{blum} transfers to $L_n-a_n$. Now the displayed left side equals
+$-(L_n-a_n)a_n/L_n$. Slutsky's theorem applies.
+\end{proof}
+
+For equal weights put $B_n=(\log_2 n)/a_n$, $X'_n=\bar d_n-a_n$,
+$L=\log n$, $c=\log2$. If $C_m$ now denotes the number of comparisons
+in ordinary QuickSort on $m$ distinct random keys, then
+$S_n\overset d=C_{n-1}+2(n-1)$. Indeed the two root subproblems have
+$i-1$ and $n-i-1$ keys, the toll for comparisons is $n-2$, and the
+external path-length toll for the corresponding leaf split is $n$.
+Induction from the one-leaf tree proves the identity. Thus the finite
+comparison index is $m=n-1$ in the usual key-count convention. In
+particular the equal-weight limit and its fluctuations satisfy
+\[
+ J_n\to(2c)^{-1}\quad\text{in probability},\qquad
+ L(J_n-B_n)\dist -Q/(4c).
+\]
+All fixed positive absolute moments of the latter random variable
+converge. In fact the centered, normalized QuickSort variables converge
+in every Wasserstein distance of order $p\ge1$ at rate $O(n^{-1/2})$ for each fixed $p$
+\cite{fill}, including the harmless factor $(n-1)/n$ for $X'_n$.
+Kraft's lower bound $a_n+X'_n\ge L/c$ controls the exact remainder in
+\[
+ L(J_n-B_n)=-\frac{L^2}{ca_n^2}X'_n
+     +\frac{L^2}{ca_n^2}\frac{(X'_n)^2}{a_n+X'_n}.
+\]
+The remainder has $L^p$ norm $O(1/L)$. Consequently
+$\Var J_n\sim \sigma^2/(16c^2 L^2)$. Centering at $1/(2c)$ instead
+adds $(1-\gamma)/(2c)$ to the limit, since $h_n=L+\gamma+o(1)$.
+For each fixed $0<u<1$, the left $u$-quantile of $J_n$ is therefore
+$B_n-q_{1-u}(Q)/(4cL)+o(1/L)$, where $q_v(Q)$ is the $v$-quantile
+of the QuickSort law, whose density is everywhere positive \cite{fill}.
+
+Two other consequences identify the approximation at finite atoms.
+Write $F_Q,f_Q$ for the continuous distribution function and density of
+$Q$, $\mu_n=na_n$ and $m=n-1$. With $t_n(x)=(n\log_2n/x-\mu_n)/m$,
+\begin{align*}
+ \sup_{x>0}|\PP(J_n\le x)-[1-F_Q(t_n(x))]|
+     &=O_\epsilon(m^{-1/2+\epsilon})\quad(\epsilon>0),\\
+ \PP(J_n=n\log_2n/s)&=m^{-1} f_Q((s-\mu_n)/m)
+                 +O(m^{-19/18}\log m)
+\end{align*}
+uniformly over positive integers $s$. These are transformations of the
+Kolmogorov bound of \cite{fill} and the local limit theorem of
+\cite{local}. The first uses the left limit at the cutoff so that an
+atom exactly at $x$ is included. The second uses the bijection between
+integer depths and atoms.
+
+Finally, for each fixed integer $k\ge0$ one has
+\[
+ L^{k+1}\left(\E J_n-\frac{L}{c}\sum_{i=0}^k
+    \frac{(-1)^i\E(X'_n)^i}{a_n^{i+1}}\right)
+ \longrightarrow\frac{(-1)^{k+1}\E Q^{k+1}}{2^{k+2}c}.
+\]
+Indeed the exact remainder in the expansion of $1/(a_n+X'_n)$ is
+$(-X'_n)^{k+1}/[a_n^{k+1}(a_n+X'_n)]$. The factor $L/(a_n+X'_n)$
+is bounded by $c$ and converges in probability to $1/2$, and all fixed
+powers of $X'_n$ are uniformly integrable. In particular
+$\E J_n-B_n\sim\sigma^2/(8cL^2)$.

@@ -1,0 +1,184 @@
+\section{Heterogeneous abundances under PDA}
+Arrange the weights as $p_{n,1}\ge\cdots\ge p_{n,n}$, padding with zeros
+beyond $n$. By diagonal compactness every sequence admits a subsequence on
+which $p_{n,i}\to a_i$ for each fixed $i$. Work along any such subsequence.
+Set $\delta=1-\sum_{i\ge1}a_i\ge0$, let $e$ be a standard length-one
+Brownian excursion, and let $U_1,U_2,\ldots$ be independent uniform points
+of $[0,1]$, independent of $e$.
+
+\begin{theorem}\label{thm:weak}
+Under the PDA model and conditional uniform leaf assignment,
+\[
+ \frac{L_n}{\sqrt n}\dist Z_a
+  :=\sqrt8\left(\delta\int_0^1 e(t)\,dt+\sum_{i\ge1}a_i e(U_i)\right),
+ \qquad \frac{\sqrt n J_n}{H_n}\dist Z_a^{-1}.
+\]
+The sum converges almost surely and $Z_a>0$ almost surely. Further,
+\[
+ \E Z_a=\sqrt\pi,\qquad
+ \Var Z_a=10/3-\pi+(2/3)\sum_i a_i^2 .
+\]
+\end{theorem}
+\begin{proof}
+The normalized depth-first contour, run for $2(N-1)$ steps with
+$N=2n-1$, converges in law in the uniform topology to $2e$ when heights
+are divided by $\sqrt N$ \cite[Theorem~23]{aldous}. Let $v_j$ be the
+zero-based preorder index of the $j$th leaf, with $j$ one-based. Before
+visiting it the exploration stack has $1+v_j-2(j-1)$ entries, counting
+the current vertex. At most one pending sibling per ancestral level and
+the current vertex remain on the stack. Thus
+$0\le v_j-2(j-1)\le\operatorname{ht}(T_n)$. Its first contour visit
+occurs at $2v_j-d_j^{\rm ord}$, where $d_j^{\rm ord}$ is its depth in leaf
+order. Since the height divided by $\sqrt n$ is tight, the scaled visit
+times differ from $j/n$ by $o_P(1)$ uniformly in $j$. Continuity of the
+contour limit makes the interpolated leaf-depth profile divided by
+$\sqrt n$ converge to $\sqrt8 e$ in the uniform topology. One may extend
+the first depth constantly down to time zero. For each fixed $K$, $K$
+distinct uniformly sampled leaf ranks, divided by $n$, converge to $K$
+independent uniforms and are independent of the profile. Evaluating at
+these ranks and integrating the profile give joint convergence of
+$(d_1,\ldots,d_K,\bar d_n)/\sqrt n$ to the marked heights and the area
+of the same scaled excursion. The uniformly interpolated average differs
+from the Riemann sum by a quantity tending to zero in probability.
+
+To control all later weights, set $V_n=n^{-1}\sum_i(d_i-\bar d_n)^2$.
+For deterministic coefficients $b_i$, conditional uniform permutation
+gives
+\begin{equation}\label{eq:permutation}
+ \Var\left(\sum_i b_i d_i\mid T_n\right)
+   =\frac{n}{n-1}V_n\left(\sum_i b_i^2-\frac{(\sum_i b_i)^2}{n}\right),
+\end{equation}
+because distinct draws have covariance $-V_n/(n-1)$. Here conditioning
+means fixing the unlabelled shape. Replace the tail $\sum_{i>K}p_{n,i}d_i$
+by $\bar d_n\sum_{i>K}p_{n,i}$. The scaled difference has mean zero and
+second moment at most $(\E V_n)/(n-1)\,p_{n,K+1}$. The coefficient is bounded
+by the height tail \cite{width}. In the finite-dimensional limit the
+replacement tends, as $K\to\infty$, to the functional in the theorem by
+domination by $\max e$. Since $a_{K+1}\to0$, the approximation proves
+weak convergence. The excursion is positive in the open unit interval
+and the coefficients sum to one, proving the reciprocal assertion.
+
+Moments of $L_n/\sqrt n$ of all positive orders are uniformly integrable
+by the sub-Gaussian height bound. Formula \eqref{eq:permutation} adds the
+term $\E V_n(\sum p_{n,i}^2-1/n)/(n-1)$ to
+$\Var(\bar d_n/\sqrt n)$. The classical PDA moment formulas give
+$\E\bar d_n/\sqrt n\to\sqrt\pi$,
+$\Var(\bar d_n/\sqrt n)\to10/3-\pi$ and $\E V_n/n\to2/3$
+\cite{blum,coronado}. The square-sum tail is bounded by $p_{n,K+1}$,
+giving $\sum p_{n,i}^2\to\sum a_i^2$.
+\end{proof}
+
+\subsection{The span of finitely many leaves}
+For $k\ge1$ distinct leaves sampled uniformly without replacement, let
+$R_{n,k}$ count the edges in the union of their paths from the root.
+Write $C_m=\binom{2m}{m}/(m+1)$.
+
+\begin{proposition}\label{prop:span}
+Put $u=n-k$. For $u>0$ the mass of $R_{n,k}=j+2k-2$, $1\le j\le u$, is
+\begin{equation}\label{eq:span}
+ \frac{C_{k-1}\binom{j+2k-2}{2k-2}2^j}{C_{n-1}\binom nk}
+ \frac{j}{2u-j}\binom{2u-j}{u}.
+\end{equation}
+For $n=k$, the span is $2k-2$. For fixed $k$ there is $K_k<\infty$ such
+that for $n\ge2k$ and $x>0$,
+\[
+ \PP(R_{n,k}\le x\sqrt n)\le K_k x^{2k},\qquad
+ R_{n,k}/\sqrt n\dist R_k,\qquad R_k^2/4\sim\mathrm{Gamma}(k,1)
+\]
+with unit rate.
+\end{proposition}
+\begin{proof}
+The span has $k-1$ binary branch sites and $j$ vertices with a single
+selected direction. Suppressing the latter yields a binary skeleton
+with $C_{k-1}$ shapes and $2k-1$ chain slots including the root stem.
+Distribute its $j$ unary sites among the slots and choose which side
+continues at each. Each unused side carries an unmarked plane tree.
+Its generating function by leaves is $T=z+T^2$, so the forest factor
+$[z^u]T^j=(j/(2u-j))\binom{2u-j}{u}$ follows by Lagrange inversion of
+$T=z/(1-T)$. The denominator counts plane trees with an unordered
+marked subset. This proves \eqref{eq:span} and its endpoints.
+
+Divide the variable binomial factor by the central binomial coefficient:
+\[
+ \frac{2^j\binom{2u-j}{u}}{\binom{2u}{u}}
+    =\prod_{i=0}^{j-1}\frac{2(u-i)}{2u-i}\le1 .
+\]
+By Stirling's formula $\binom{2u}{u}/[C_{n-1}\binom nk]
+\sim 4^{1-k}k!\,n^{1-k}$. Since $j/(2u-j)\le j/u$, the individual
+probabilities are bounded by $O_k((j+1)^{2k-1}/n^k)$. Summing up to
+$x\sqrt n$ proves the small-ball estimate; below the least admissible
+span the probability vanishes. For $j/\sqrt n$ in a compact subinterval
+of $(0,\infty)$ the logarithm of the product is
+$-j(j-1)/(4u)+O_k(j^3/u^2)$. Inserting this expansion in
+\eqref{eq:span} gives, uniformly on such compact sets, the local density
+\[
+ \sqrt n\,\PP(R_{n,k}=j+2k-2)=
+ \frac{2x^{2k-1}e^{-x^2/4}}{4^k(k-1)!}+o(1),\qquad x=j/\sqrt n .
+\]
+Its integral is one. Riemann sums on compact intervals therefore
+determine the full weak limit. The radial law also follows from the
+classical Brownian reduced-tree construction \cite{aldous}.
+\end{proof}
+
+\begin{theorem}\label{thm:inverse}
+Write $Y_n=\sqrt n J_n/H_n$. If $\delta>0$ or infinitely many $a_i$ are
+positive, $\E Y_n^r\to\E Z_a^{-r}<\infty$ for every $r>0$.
+If $\delta=0$ and exactly $k$ of the $a_i$ are positive, that conclusion
+holds precisely for $0<r<2k$; for $r\ge2k$ the expectations tend to
+infinity and $\E Z_a^{-r}=\infty$.
+\end{theorem}
+\begin{proof}
+If $h$ specified leaves each carry mass at least $c>0$, every edge in
+their span carries at least $c$ toward the weighted depth. Thus
+$L_n\ge cR_{n,h}$. Integrating the small-ball bound of
+Proposition~\ref{prop:span} gives uniformly bounded moments of
+$(\sqrt n/R_{n,h})^q$ for $q<2h$. Whenever $h$ shares have positive
+limits, this yields uniform integrability of $Y_n^r$ for $r<2h$ by
+choosing $r<q<2h$. An infinite list allows arbitrarily large $h$.
+
+Suppose $\delta>0$. For fixed $r$ choose $h$ and $q$ with $r<q<2h$.
+For all sufficiently large $n$ and a sufficiently large fixed $K$, the
+tail mass $b_n=\sum_{i>K}p_{n,i}\ge\delta/2$ and its normalized weights
+$v_i=p_{n,i}/b_n$ are at most $1/h$. The vertices of the polytope
+$\{v_i\ge0:\sum v_i=1,\ v_i\le1/h\}$ are uniform weights on
+$h$-element subsets. Two interior coordinates can be perturbed oppositely;
+a single interior coordinate is incompatible with the sum constraint.
+Thus $v$ is a convex combination of these subset weights. Apply convexity
+of $x^{-q}$ and take expectations. By exchangeability every subset has
+the same law, and its mean depth is at least its span divided by $h$.
+Since $L_n\ge b_n\sum v_i d_i$, Proposition~\ref{prop:span} gives a
+uniform $q$-moment bound. In both cases convergence of expectations
+follows from Theorem~\ref{thm:weak}.
+
+Finally let $k$ shares exhaust the limiting mass. Their contribution to
+$L_n$ is at most $R_{n,k}$, and the remainder is at most the remaining
+mass times the tree height, hence $o_P(\sqrt n)$. Passing to the limit
+in this inequality gives stochastic domination of $Z_a$ by $R_k$.
+The radial density at zero is asymptotic to a positive constant times
+$x^{2k-1}$, so $\E R_k^{-r}=\infty$ for $r\ge2k$. Truncation of
+$Y_n^r$ at a constant, followed by monotone convergence of the limiting
+expectation, proves divergence along the full subsequence.
+\end{proof}
+
+\begin{corollary}\label{cor:dominant}
+For $p_{n,1}=1-n^{-2}$ with the rest of the mass split equally,
+$\PP(Z_a^{-1}\le y)=e^{-1/(4y^2)}$ for $y>0$, and
+\[
+ \E Y_n^2=(\log n+2\log2+\gamma)/4+o(1).
+\]
+\end{corollary}
+\begin{proof}
+A one-leaf span is its depth $D$. Proposition~\ref{prop:span} gives
+the distribution. Write $m=n-1$, $K_m=4^m/\binom{2m}m$ and
+$h_s=\sum_{i=1}^s 1/i$. Marking the path to this leaf gives the series
+$z(2T(z))^d$ for depth $d$. Summing after division by $zd^2$ gives
+$\mathrm{Li}_2(2T)$, whose logarithmic derivative $z\,d/dz$ is
+$-\frac14\log(1-4z)(1+(1-4z)^{-1/2})$. Extract coefficients using
+$[z^m](1-4z)^{-a}=4^m(a)_m/m!$, with $(a)_m$ the rising factorial,
+and differentiate in $a$ at $1/2$ for the logarithmic factor. After
+division by $\binom{2m}m$ this gives
+$\E D^{-2}=(2h_{2m}-h_m+K_m/m)/(4m)$.
+Every depth is at most $n-1$, so $|L_n-D|\le1/n$ and $D\ge1$.
+The relative error in replacing $Y_n^2$ by $n/D^2$ is $O(1/n)$.
+The harmonic-number expansion and $K_m=O(\sqrt m)$ finish the proof.
+\end{proof}

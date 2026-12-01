@@ -1,0 +1,149 @@
+\section{The reciprocal-area law and the equal-weight Jensen gap}\label{sec:equal}
+For equal weights let $X_n=S_n/n^{3/2}$, $A=\sqrt8\int_0^1e(t)\,dt$ and
+$\ell_n=\log_2 n/\sqrt n$. Then $J_n=\ell_n/X_n$. The reciprocal-area
+limit follows from the classical Sackin limit \cite{blum}. The following
+expectation and error asymptotics agree with the public equal-weight
+results of Schubr \cite[Theorem~1, Proposition~3]{schubr}, in response to
+the conjectures of \cite{thesis,manoj}.
+\begin{proposition}\label{prop:airy}
+$Y_n=1/X_n$ converges to $1/A$ in distribution and in every fixed real
+moment. Write $C_A=\E A^{-1}$. Then
+\[
+ \E J_n\sim C_A\ell_n,\qquad
+ \Delta_n:=\E J_n-\frac{n\log_2 n}{\E S_n}
+    \sim (C_A-1/\sqrt\pi)\ell_n .
+\]
+In this normalization
+\[
+ C_A=\frac{\sqrt\pi}{2}
+ \left(3-\frac{16\pi^3\sqrt3}{\Gamma(1/3)^6}\right)
+ =0.59853158139\ldots .
+\]
+\end{proposition}
+\begin{proof}
+Let $B_n$ and $h(T_n)$ be the maximum level width and the height. At most
+$B_n$ leaves have any given depth, so the $i$th smallest depth is at least
+$i/B_n$. Hence $1/X_n\le2B_n/\sqrt n$ and $X_n\le h(T_n)/\sqrt n$.
+The sub-Gaussian width and height estimates for conditioned Galton--Watson
+trees \cite[Theorems~1.1--1.2]{width} uniformly control all real moments
+of $X_n$. In fact, for some $c>0$,
+\[
+ \sup_n\E\left[\exp(c X_n^2)+\exp(c X_n^{-2})\right]<\infty.
+\]
+Combining this with $X_n\dist A>0$ proves the moment assertion.
+Since $\E A=\sqrt\pi$ and $A$ is nonconstant, strict Jensen gives
+$C_A>1/\sqrt\pi$. The identity \eqref{identity} now gives both
+equivalences. The Mellin formula of Flajolet and Louchard
+\cite[Theorem~3]{flajolet}, converted from the excursion area to $A$,
+gives the displayed coefficient. The value in the appendix of
+\cite[v1, Section~4.2.2]{manoj} is smaller by a factor of two;
+its incompatibility with $C_A\ge1/\sqrt\pi$ provides a normalization check.
+\end{proof}
+More generally let $\alpha_i>0$ denote the magnitudes of the negative zeros
+of the Airy function. For $q>0$ the same Mellin transform yields
+\[
+ \E A^{-q}=
+ \frac{3\sqrt\pi}{2^q}\frac{\Gamma(3(q+1)/2)}{\Gamma(q)}
+ \sum_{i\ge1}\alpha_i^{-3(q+1)/2}.
+\]
+Indeed the Laplace transform on this scale is
+$4\sqrt\pi\,t\sum_i\exp(-2^{2/3}\alpha_i t^{2/3})$
+\cite{flajolet}. Integrate against $t^{q-1}/\Gamma(q)$ and use
+Tonelli's theorem. In particular the limiting variance coefficient of
+$J_n/\ell_n$ equals $\E A^{-2}-C_A^2$. The reciprocal distribution is
+$\PP(A^{-1}\le y)=1-F_A(1/y)$ for $y>0$ because $A$ has a density.
+Writing $B=A/\sqrt8$, the limiting density is
+$f_B(1/(\sqrt8\,y))/(\sqrt8\,y^2)$. The two tails of $Y=1/A$ are
+\begin{align*}
+ \PP(Y\le y)&\sim3\sqrt{3/\pi}\,y^{-1}\exp[-3/(4y^2)]
+     &&(y\downarrow0),\\
+ \PP(Y>y)&\sim(16/3)\alpha_1^{3/2}y^2\exp[-16\alpha_1^3 y^2/27]
+     &&(y\uparrow\infty).
+\end{align*}
+These follow on substituting $1/(\sqrt8\,y)$ in the two area-tail
+expansions \cite[formulas (93)--(94)]{jansonarea},
+\cite[Theorem~1.1]{areatail}. The continuous limiting distribution
+has strictly increasing CDF on $(0,\infty)$: the representation of
+an excursion as the norm of a three-dimensional Brownian bridge gives
+positive probability to a uniform neighborhood of any positive polygonal
+profile with zero endpoints. Thus the finite CDFs converge uniformly and
+each fixed interior quantile converges. Using the positive area CDF
+series \cite[formula (91)]{jansonarea}, the limiting lower 2.5\%,
+median and upper 97.5\% quantiles are approximately $0.361106$,
+$0.582425$ and $0.925344$, respectively.
+
+\subsection{A finite certificate and an analytic tail}
+\begin{theorem}\label{thm:rank}
+The PDA gaps $\Delta_n$ have their unique maximum at $n=54$ and their
+unique second-largest value at $n=53$. They satisfy
+\begin{align*}
+ .01713540527727142137609890&<\Delta_{54}<.01713540527727142137610202,\\
+ .01713532562038532742730879&<\Delta_{53}<.01713532562038532742731184 .
+\end{align*}
+In particular $0\le\Delta_n<0.018171$ for all $n\ge2$.
+\end{theorem}
+\begin{proof}
+Schubr \cite[Section~3]{schubr} also records that the largest competing
+finite upper endpoint is at 53. We give the finite arithmetic and the
+infinite tail of the certificate.
+For $C=C_{n-1}$ let $A_{n,s}$ count plane trees with $S_n=s$.
+The polynomial $P_n(z)=\sum_s A_{n,s} z^s$ satisfies
+$P_1=1$ and $P_n=z^n\sum_{i=1}^{n-1}P_iP_{n-i}$ by root decomposition.
+Consequently
+\[
+ \Delta_n=n\log_2 n\left(\frac1C\sum_s\frac{A_{n,s}}s
+                   -\frac{C}{\sum_s s A_{n,s}}\right).
+\]
+For $2\le n\le199$ compute all coefficients using integer polynomial
+convolution. To enclose the first term, replace $10^{26}/s$ by its floor;
+after division by $C$, the lost amount in these scaled units is less
+than one. For $1\le x\le2$, put $z=(x-1)/(x+1)$. The log-series remainder
+after 34 terms $2\sum_{i=0}^{33}z^{2i+1}/(2i+1)$ is at most
+$2z^{69}/[69(1-z^2)]$. Reducing logarithm arguments by powers of two
+and rounding out gives the two displayed intervals; every other upper
+endpoint through 199 is less than $0.0171352$. The exact interval
+recurrence is implemented in \texttt{sharp\_small.py}.
+
+For $200\le n<2^{17}$ the full distribution is unnecessary. Write
+$h(x)=1-1.06x+0.267x^2$. Kraft's equality and convexity of $2^{-x}$
+give $X_n\ge\ell_n$. Splitting $1/X_n$ into $h(X_n)^2/X_n$ and
+$(1-h(X_n)^2)/X_n$ yields
+\[
+ \Delta_n\le \E h(X_n)^2+
+ \ell_n\left[\E\frac{1-h(X_n)^2}{X_n}-\frac1{\E X_n}\right].
+\]
+The right-hand side uses just four raw moments. To compute them define
+$Q(z,t)=\sum_T z^{|L(T)|}\exp(t S(T))$, $M_j=\partial_t^j Q(z,0)$
+and $D=z\partial_z$. The root recurrence is $Q(z,t)=z+Q(ze^t,t)^2$.
+For $U_j=\sum_{i=0}^j\binom ji D^{j-i}M_i$, differentiation gives
+\[
+ (1-2M_0)M_j=2M_0(U_j-M_j)+
+           \sum_{i=1}^{j-1}\binom ji U_iU_{j-i}.
+\]
+With $v=\sqrt{1-4z}$, $M_0=(1-v)/2$ and
+$D=(v^2-1)(2v)^{-1}\partial_v$, each $M_j$ is a finite Laurent
+polynomial. Divide $[z^n]M_j$ by $C_{n-1}n^{3j/2}$ to get $\E X_n^j$.
+The supplied \texttt{certify\_gap.py} uses these rational coefficients,
+integer square-root brackets, and intervals for $\log_2n$ of width
+$1/64$ obtained from the bit length of $n^{64}$. Outward rounding in
+units of $10^{-75}$ bounds the displayed expression on the entire
+integer range by $0.017082$.
+
+For the remaining sizes, choose a uniform leaf of depth $D_n$. Writing
+$m=n-1$, $K_m=4^m/\binom{2m}m$, one has
+$\E(1/D_n)=K_m/(2m)$ and $\E D_n=K_m-1$: mark the leaf,
+sum $z(2T(z))^d$ with weight $1/d$ or $d$ for $d\ge1$, and divide
+the coefficient by $n C_m$. The two marked series are respectively
+$-z\log(1-4z)/2$ and $z[(1-4z)^{-1}-(1-4z)^{-1/2}]$.
+Jensen conditional on the tree gives $n/S_n\le\E(1/D_n\mid T_n)$.
+The ratio $K_m/\sqrt m$ decreases because its successive ratio is
+$2\sqrt{m(m+1)}/(2m+1)<1$, and it is less than $9/5$ at $m=16$.
+For $n\ge2^{17}$ this gives
+\[
+ 0\le\Delta_n\le\log_2 n\left(\frac{K_m}{2m}-\frac1{K_m-1}\right)
+    <\frac{31}{90}\frac{\log_2 n}{\sqrt{n-1}}<0.017082 .
+\]
+The final function decreases for $n\ge8$ since $\log n>2-2/n$.
+At $2^{17}$ the bound is below $527/32400$. This excludes all remaining
+sizes and completes the finite comparison.
+\end{proof}
