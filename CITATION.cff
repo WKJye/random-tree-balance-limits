@@ -9,8 +9,9 @@ version: "0.1"
 date-released: "2026-12-02"
 repository-code: "https://github.com/WKJye/random-tree-balance-limits"
 license-url: "https://github.com/WKJye/random-tree-balance-limits/blob/main/LICENSE"
+doi: "10.5281/zenodo.24727362"
 preferred-citation:
-  type: report
+  type: unpublished
   title: "Random Tree Balance with Heterogeneous Leaf Abundances: Limit Laws and Sharp Inverse-Moment Thresholds"
   authors:
     - family-names: Wang
@@ -18,4 +19,7 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/random-tree-balance-limits"
+  doi: "10.5281/zenodo.24727362"
+  url: "https://doi.org/10.5281/zenodo.24727362"
+  publisher:
+    name: Zenodo

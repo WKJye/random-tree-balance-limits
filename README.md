@@ -1,5 +1,7 @@
 # Random Tree Balance with Heterogeneous Leaf Abundances: Limit Laws and Sharp Inverse-Moment Thresholds
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727362.svg)](https://doi.org/10.5281/zenodo.24727362)
+
 ## Abstract
 
 Consider the entropy-based balance index of a rooted full binary tree when a prescribed abundance vector is assigned uniformly to its leaves. Under the uniform labelled tree law, the scaled abundance-weighted mean depth converges along every coordinatewise convergent sequence of ranked shares. The limit combines the area and sampled heights of one Brownian excursion. If exactly $k$ leaves exhaust the limiting mass, inverse moments converge below order $2k$ and diverge at and above it. Any diffuse mass, or infinitely many positive limiting shares, yields convergence of all fixed inverse moments. We derive the finite law of the span of marked leaves, identify a dispersion criterion for Yule fluctuations, and give exact finite distributions. For equal weights we recover the reciprocal-area law and certify the largest and second-largest Jensen gaps at 54 and 53 leaves.
@@ -44,3 +46,5 @@ KJye Wang. *Random Tree Balance with Heterogeneous Leaf Abundances: Limit Laws a
 ## Archive and rights
 
 GitHub maintains the report and its reproducible materials. Stable editions are archived on Zenodo. Cite the version DOI for the edition used. Substantive revisions use Zenodo’s new-version feature and receive a version DOI in the same series. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+
+Wang, KJye (2026). *Random Tree Balance with Heterogeneous Leaf Abundances: Limit Laws and Sharp Inverse-Moment Thresholds* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24727362) · [All versions](https://doi.org/10.5281/zenodo.24727361) · [Archived files](https://zenodo.org/records/24727362)
